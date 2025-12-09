@@ -1,0 +1,47 @@
+$$
+$$ WinDbg Call Tracing Script
+$$ Traces function calls at specified addresses
+$$ Usage: Edit the breakpoint addresses below, then load this script
+$$
+
+.echo ============================================================
+.echo Call Tracing Script for VMware-VMX
+.echo ============================================================
+.echo.
+
+$$ Enable logging
+.logopen c:\vmware_trace.log
+
+.echo [*] Setting up call tracing breakpoints...
+.echo.
+
+$$ Example breakpoints - Replace these addresses with your targets from IDA
+$$ Format: bp <address> "command1; command2; gc"
+$$ gc = go continue (auto-continue after logging)
+
+$$ Example 1: Trace function entry with parameters
+$$ bp vmware_vmx+0x100000 ".echo === Function at +100000 ===; r rcx, rdx, r8, r9; k 5; .echo; gc"
+
+$$ Example 2: Trace with conditional logging
+$$ bp vmware_vmx+0x200000 ".if (rcx != 0) {.echo === Non-null param ===; r; k 3} .else {.echo === Null param ===}; gc"
+
+$$ Example 3: Trace with memory dump
+$$ bp vmware_vmx+0x300000 ".echo === Memory access ===; db rcx L20; gc"
+
+$$ Example 4: Trace return values
+$$ bp vmware_vmx+0x400000 "pt; .echo === Return value ===; r rax; gc"
+
+.echo [*] Breakpoints configured
+.echo [*] Starting trace...
+.echo.
+.echo Press Ctrl+Break to stop tracing
+.echo Log file: c:\vmware_trace.log
+.echo.
+
+$$ Continue execution
+g
+
+$$ When stopped, close log
+.logclose
+.echo.
+.echo [+] Tracing complete

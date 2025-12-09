@@ -1,0 +1,57 @@
+$$
+$$ WinDbg Basic Setup Script for VMware-VMX Debugging
+$$ Usage: windbg -p <PID> -c "$$>< basic_setup.wds"
+$$
+
+.echo ============================================================
+.echo VMware-VMX Debug Session Initialization
+.echo ============================================================
+.echo.
+
+$$ Set symbol path
+.echo [*] Configuring symbol path...
+.sympath srv*c:\symbols*https://msdl.microsoft.com/download/symbols
+.reload /f
+
+$$ List loaded modules
+.echo.
+.echo [*] Loaded modules:
+lm m vmware*
+
+$$ Show module information
+.echo.
+.echo [*] VMware-VMX module details:
+lm v m vmware_vmx
+
+$$ Set up some useful aliases
+.echo.
+.echo [*] Setting up aliases...
+as /x base poi(vmware_vmx)
+.echo     ${base} = vmware_vmx base address
+
+$$ Display current process info
+.echo.
+.echo [*] Process information:
+!process
+
+$$ Display useful commands
+.echo.
+.echo ============================================================
+.echo Useful Commands:
+.echo ============================================================
+.echo   lm                     - List all modules
+.echo   x vmware_vmx!*         - List symbols (if available)
+.echo   bp <address>           - Set breakpoint
+.echo   ba e 1 <address>       - Hardware execution breakpoint
+.echo   bl                     - List breakpoints
+.echo   g                      - Continue execution
+.echo   k                      - Show call stack
+.echo   r                      - Show registers
+.echo   db/dq <address>        - Dump memory
+.echo   u <address>            - Disassemble
+.echo   .reload /f             - Reload symbols
+.echo   .logopen <file>        - Start logging
+.echo ============================================================
+.echo.
+.echo [+] Setup complete! Happy debugging!
+.echo.

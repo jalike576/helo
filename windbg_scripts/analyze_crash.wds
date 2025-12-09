@@ -1,0 +1,91 @@
+$$
+$$ WinDbg Crash Analysis Script
+$$ Automatically analyzes crash dumps or exceptions
+$$ Usage: Load this script when attached to crashed process
+$$
+
+.echo ============================================================
+.echo VMware-VMX Crash Analysis
+.echo ============================================================
+.echo.
+
+$$ Basic crash analysis
+.echo [*] Running automatic analysis...
+!analyze -v
+
+.echo.
+.echo ============================================================
+.echo [*] Exception Information:
+.echo ============================================================
+.exr -1
+
+.echo.
+.echo ============================================================
+.echo [*] Context at Exception:
+.echo ============================================================
+.cxr
+
+.echo.
+.echo ============================================================
+.echo [*] Call Stack:
+.echo ============================================================
+kv
+
+.echo.
+.echo ============================================================
+.echo [*] Registers at Crash:
+.echo ============================================================
+r
+
+.echo.
+.echo ============================================================
+.echo [*] Stack Dump:
+.echo ============================================================
+dq rsp L40
+
+.echo.
+.echo ============================================================
+.echo [*] Disassembly at Crash Point:
+.echo ============================================================
+ub @rip
+u @rip L20
+
+.echo.
+.echo ============================================================
+.echo [*] Faulting Module:
+.echo ============================================================
+lm a @rip
+
+.echo.
+.echo ============================================================
+.echo [*] Thread Information:
+.echo ============================================================
+!thread
+
+.echo.
+.echo ============================================================
+.echo [*] Memory at Crash:
+.echo ============================================================
+.echo RCX points to:
+db rcx L40
+
+.echo.
+.echo RDX points to:
+db rdx L40
+
+.echo.
+.echo R8 points to:
+db r8 L40
+
+.echo.
+.echo ============================================================
+.echo [*] Analysis Complete
+.echo ============================================================
+.echo.
+.echo Recommended next steps:
+.echo 1. Review the call stack (kv) to understand call chain
+.echo 2. Examine exception record (.exr -1) for fault details
+.echo 3. Check disassembly (u) to understand faulting instruction
+.echo 4. Correlate address with IDA Pro for source-level analysis
+.echo 5. Check for memory corruption using !address command
+.echo.

@@ -1,1 +1,9 @@
 streamlit==1.26.0
+
+# VMware Debugging Tools
+# These are the Python dependencies for the debugging setup
+# Note: WinDbg and IDA Pro are separate installations
+
+# For Windows clipboard support (optional, in sync_with_windbg.py)
+# Uncomment if running on Windows:
+# pywin32>=305

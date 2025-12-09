@@ -1,0 +1,49 @@
+$$
+$$ WinDbg Memory Access Monitoring Script
+$$ Sets up hardware breakpoints to monitor memory access
+$$ Usage: Edit the memory address below, then load this script
+$$
+
+.echo ============================================================
+.echo Memory Access Monitor for VMware-VMX
+.echo ============================================================
+.echo.
+
+$$ Hardware breakpoints for memory access
+$$ Limited to 4 hardware breakpoints on x64
+
+.echo [*] Configuring memory access breakpoints...
+.echo.
+
+$$ Example: Monitor 4-byte DWORD at specific address
+$$ Replace 0x12345678 with your target address
+
+$$ Read access
+$$ ba r4 0x12345678 ".echo === Memory READ at ${$ip} ===; k 5; r; gc"
+
+$$ Write access
+$$ ba w4 0x12345678 ".echo === Memory WRITE at ${$ip} ===; k 5; r; db 0x12345678 L8; gc"
+
+$$ Read/Write access
+$$ ba rw4 0x12345678 ".echo === Memory ACCESS at ${$ip} ===; k 5; r; gc"
+
+$$ Execution breakpoint
+$$ ba e 1 0x12345678 ".echo === Code EXECUTION at ${$ip} ===; k; r; gc"
+
+.echo.
+.echo [*] Memory monitoring active
+.echo [*] Hardware breakpoints configured
+.echo.
+
+$$ List active breakpoints
+bl
+
+.echo.
+.echo Press Ctrl+Break to stop monitoring
+.echo.
+
+$$ Start execution
+g
+
+.echo.
+.echo [+] Monitoring stopped
